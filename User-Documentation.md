@@ -16,11 +16,11 @@ The feature DSL is used to define test specifications in a .feature file. Before
 	    In order to "create a new customer in the system"
 	
         Scenario "Create new customer"
-		Given I am on the CustomerCreation screen 
+		Given I am on the screen CustomerCreation
 			when I from the Name textfield I type "John Doe"
 			and I from the Title combo I select names "Mr."
 			and I from the Submit button I click 
-                        then I am on the CustomerDetail screen
+                        then I am on the screen CustomerDetail
 
 Every feauture file contains the following sections:
 * Package declaration
@@ -59,9 +59,13 @@ After the keyword "Scenario" any text can be entered that follows the following 
 #### Given I am on the 
 Every Scenario starts with setting an initial context. This context is always a screen that is than used to narrow the scope of available widgets. 
    
-  Given I am on the CustomerCreation screen
+  Given I am on the screen CustomerCreation
 
 The statement shown above sets the CustomerCreation screen in the context which means that all proposals that come from this point are specific for this screen. The setting of a context is followed by the command section in which the test scenarios are specified.
+
+If the screen represents a tab of tabbed pane of a component, then the syntax reflects this with a '::' between the component screen and the tab screen:
+
+  Given I am on the tab CustomerView::AddressDetails
 
 #### Component Action Parameter
 The commands for the test cases are structured according to the "Command Action Parameter"(CAP) pattern. This pattern not exactly matches the natural english language but allows to propose the correct components, actions and parameters at the current cursor position. The component part always refers to a widget in terms of wireframesketcher and is followed by an action that can be performed on this component. Finally, parameters follow that are specific for the action and for the component on which the action is executed. While the command section is divided into commands and assertions, both follow the CAP pattern. 
